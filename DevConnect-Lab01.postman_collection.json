@@ -1,0 +1,174 @@
+{
+  "info": {
+    "name": "DevConnect Lab 01 API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Developers",
+      "item": [
+        {
+          "name": "Create Developer",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Kavin\",\n  \"email\": \"kavin@example.com\",\n  \"phoneNumber\": \"9876543210\",\n  \"bio\": \"Backend & systems developer\",\n  \"city\": \"Bengaluru\",\n  \"yearsOfExperience\": 2.0,\n  \"gitHubUrl\": \"Kavin-666\",\n  \"linkedInUrl\": \"https://linkedin.com/in/kavin\",\n  \"skillIds\": []\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/v1/developers", "host": ["{{baseUrl}}"], "path": ["api", "v1", "developers"] }
+          }
+        },
+        {
+          "name": "Create Developer (Duplicate Conflict 409)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Kavin Duplicate\",\n  \"email\": \"kavin@example.com\",\n  \"phoneNumber\": \"9876543210\",\n  \"bio\": \"Duplicate test\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/v1/developers", "host": ["{{baseUrl}}"], "path": ["api", "v1", "developers"] }
+          }
+        },
+        {
+          "name": "List All Developers",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/v1/developers", "host": ["{{baseUrl}}"], "path": ["api", "v1", "developers"] }
+          }
+        },
+        {
+          "name": "Get Developer By ID",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/v1/developers/1", "host": ["{{baseUrl}}"], "path": ["api", "v1", "developers", "1"] }
+          }
+        },
+        {
+          "name": "Get Developer Unknown ID (404)",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/v1/developers/9999", "host": ["{{baseUrl}}"], "path": ["api", "v1", "developers", "9999"] }
+          }
+        },
+        {
+          "name": "Full Update Developer (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Kavin Updated\",\n  \"email\": \"kavin@example.com\",\n  \"phoneNumber\": \"9876543210\",\n  \"bio\": \"Updated bio via PUT\",\n  \"city\": \"Chennai\",\n  \"yearsOfExperience\": 2.5,\n  \"gitHubUrl\": \"Kavin-666\",\n  \"linkedInUrl\": \"https://linkedin.com/in/kavin\",\n  \"skillIds\": []\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/v1/developers/1", "host": ["{{baseUrl}}"], "path": ["api", "v1", "developers", "1"] }
+          }
+        },
+        {
+          "name": "Partial Update Developer (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"city\": \"Hyderabad\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/v1/developers/1", "host": ["{{baseUrl}}"], "path": ["api", "v1", "developers", "1"] }
+          }
+        },
+        {
+          "name": "Search Developers By Skill",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/developers/search?skill=Java",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "developers", "search"],
+              "query": [{ "key": "skill", "value": "Java" }]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Projects",
+      "item": [
+        {
+          "name": "Create Project",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Low-Latency Order Book\",\n  \"description\": \"Matching engine in C++ and Java\",\n  \"status\": \"OPEN\",\n  \"ownerId\": 1,\n  \"members\": [\n    {\n      \"developerId\": 1,\n      \"memberRole\": \"OWNER\"\n    }\n  ]\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/v1/projects", "host": ["{{baseUrl}}"], "path": ["api", "v1", "projects"] }
+          }
+        },
+        {
+          "name": "List All Projects",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/v1/projects", "host": ["{{baseUrl}}"], "path": ["api", "v1", "projects"] }
+          }
+        },
+        {
+          "name": "Get Project By ID",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/v1/projects/1", "host": ["{{baseUrl}}"], "path": ["api", "v1", "projects", "1"] }
+          }
+        },
+        {
+          "name": "Full Update Project (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Low-Latency Order Book v2\",\n  \"description\": \"Updated description\",\n  \"status\": \"IN_PROGRESS\",\n  \"ownerId\": 1,\n  \"members\": []\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/v1/projects/1", "host": ["{{baseUrl}}"], "path": ["api", "v1", "projects", "1"] }
+          }
+        },
+        {
+          "name": "Partial Update Project (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"COMPLETED\"\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/api/v1/projects/1", "host": ["{{baseUrl}}"], "path": ["api", "v1", "projects", "1"] }
+          }
+        },
+        {
+          "name": "Search Projects By Skill",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/projects/search?skill=Java",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "v1", "projects", "search"],
+              "query": [{ "key": "skill", "value": "Java" }]
+            }
+          }
+        },
+        {
+          "name": "Get Projects By Developer ID",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/api/v1/projects/developer/1", "host": ["{{baseUrl}}"], "path": ["api", "v1", "projects", "developer", "1"] }
+          }
+        }
+      ]
+    }
+  ]
+}
